@@ -510,7 +510,7 @@ The MCP server is now a Rust program, `whatsapp-mcp serve`, instead of the Pytho
 ### What you need to do
 
 Build the server with `cargo build --release`, and point your MCP client at it:
-   see [Upgrading from the Python MCP server](README.md#upgrading-from-the-python-mcp-server).
+   see [Upgrading from the Python MCP server](docs/upgrading-to-1.0.md#upgrading-from-the-python-mcp-server).
    Your configuration file, environment variables, `messages.db` and the bridge's
    link with your phone stay as they are. Python and uv are no longer needed;
    building needs Rust (`rustup`) and a C compiler.
