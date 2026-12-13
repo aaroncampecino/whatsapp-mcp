@@ -2,7 +2,13 @@
 
 In 1.0 the Go bridge in `whatsapp-bridge/` is replaced by `whatsapp-mcp bridge`, part of the same program as the MCP server. This guide moves an existing setup over. It takes a few minutes, and you link WhatsApp again once.
 
-Coming from the Python MCP server (before 0.9)? Do [Upgrading from the Python MCP server](../README.md#upgrading-from-the-python-mcp-server) first, then this guide.
+Coming from the Python MCP server (before 0.9)? Do [Upgrading from the Python MCP server](#upgrading-from-the-python-mcp-server) first, then this guide.
+
+## Upgrading from the Python MCP server
+
+Before version 0.9, the MCP server was a Python program run with `uv`. From 0.9 it is `whatsapp-mcp serve`, with the same tools and the same configuration. In your MCP client's configuration, replace `"command"` and `"args"` with the ones in step 5 of the [README](../README.md#steps), keep the `env` block if you have one, and restart the client. Then follow the rest of this guide for the bridge.
+
+A few error messages are clearer than in the Python server; see [Behaviour that improves](archive/rust-1.0/interface.md#5-behaviour-that-improves-in-10).
 
 ## What stays
 

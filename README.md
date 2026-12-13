@@ -57,8 +57,8 @@ One program, `whatsapp-mcp`, does both jobs:
 
 1. **Get the program**
 
-   Download `whatsapp-mcp` for your platform from the [releases page]
-  (https://github.com/erwinvaneijk/whatsapp-mcp/releases):
+   Download `whatsapp-mcp` for your platform from the [releases
+   page](https://github.com/erwinvaneijk/whatsapp-mcp/releases):
 
   - macOS (arm64, x86_64),
   - Linux (x86_64, arm64) or
@@ -305,8 +305,8 @@ or delete (HTTP 403), also for a program that has the token. The model can still
 search and read your messages and download media. This removes the way out for a
 prompt injection hidden in a received message.
 
-To let the model send, set `full_control: yes` in the [configuration file]
-(#configuration), or `WHATSAPP_FULL_CONTROL=1` for both `serve` and `bridge`,
+To let the model send, set `full_control: yes` in the [configuration
+file](#configuration), or `WHATSAPP_FULL_CONTROL=1` for both `serve` and `bridge`,
 and restart them. Then:
 
 - Limit the chats it can send to with [`send_allowlist`](#control-whom-the-bridge-is-allowed-to-send-to).
@@ -398,8 +398,10 @@ Filter on that marker to be told, for example
 on macOS, or
 
   ```sh
-  journalctl -t whatsapp-mcp -f | grep security:` on Linux with `log_output: syslog
+  journalctl -t whatsapp-mcp -f | grep security:
   ```
+
+on Linux with `log_output: syslog`.
 
 With `alert_to_self: yes` (`WHATSAPP_ALERT_TO_SELF=1`) the bridge also sends each
 alert as a WhatsApp message to your own number, so it shows up on your phone. This
