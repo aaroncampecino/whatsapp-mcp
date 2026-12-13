@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Plugin 1.5.0**: the plugin downloads the 1.5.0 binaries (pinned checksums
+  updated with `scripts/bump-plugin.sh`), with `get_activity_report` and the
+  security alerts on prompt injection attempts. After `claude plugin update`,
+  start a new session and run `whatsapp-mcp service install` to restart the bridge
+  on it; the alerts and the `mcp_*` counts need the new bridge.
+
 ## 1.5.0
 
 An activity report for dashboards and monitoring, and security alerts on prompt
