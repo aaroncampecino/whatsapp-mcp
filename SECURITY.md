@@ -2,9 +2,8 @@
 
 ## Supported versions
 
-Security fixes go into the latest release and [`dev-main`]
-https://github.com/erwinvaneijk/whatsapp-mcp/tree/dev-main). A fix comes out as
-a new release, with binaries on the [releases page](https://github.com/erwinvaneijk/whatsapp-mcp/releases).
+Security fixes go into the latest release and [`dev-main`](https://github.com/erwinvaneijk/whatsapp-mcp/tree/dev-main).
+A fix comes out as a new release, with binaries on the [releases page](https://github.com/erwinvaneijk/whatsapp-mcp/releases).
 Older releases, including 0.9 with the Go bridge, get no fixes: upgrade instead,
 as [Upgrading to 1.0](docs/upgrading-to-1.0.md) describes.
 
@@ -15,9 +14,8 @@ no longer maintained.
 
 Please do not report security problems in a public issue, pull request or discussion.
 
-Report them privately through GitHub instead: open the [Security tab]
-(https://github.com/erwinvaneijk/whatsapp-mcp/security) and click **Report a
-vulnerability**, or go straight to the [reporting form](https://github.com/erwinvaneijk/whatsapp-mcp/security/advisories/new).
+Report them privately through GitHub instead: open the [Security tab](https://github.com/erwinvaneijk/whatsapp-mcp/security)
+and click **Report a vulnerability**, or go straight to the [reporting form](https://github.com/erwinvaneijk/whatsapp-mcp/security/advisories/new).
 Only you and the maintainer can see the report.
 
 Useful to include:

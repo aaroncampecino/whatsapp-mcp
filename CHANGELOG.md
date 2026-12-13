@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Plugin 1.5.0**: the plugin downloads the 1.5.0 binaries (pinned checksums
+  updated with `scripts/bump-plugin.sh`), with `get_activity_report` and the
+  security alerts on prompt injection attempts. After `claude plugin update`,
+  start a new session and run `whatsapp-mcp service install` to restart the bridge
+  on it; the alerts and the `mcp_*` counts need the new bridge.
+
 ## 1.5.0
 
 An activity report for dashboards and monitoring, and security alerts on prompt
@@ -322,9 +330,8 @@ update to 1.2.0 follows once these binaries are published ([Releasing](docs/rele
   [#87](https://github.com/erwinvaneijk/whatsapp-mcp/issues/87)).
   The README's tool list, architecture, media and linking sections are rewritten
   for 1.x, and its history and branch workflow moved to [docs/history.md](docs/history.md)
-  and [docs/branches.md](docs/branches.md); the 1.0 plans are in [docs/archive]
-  (docs/archive/rust-1.0/plan.md). Code comments describe the code instead of the
-  Python and Go originals. New Rust tests cover the read tools and the bridge's
+  and [docs/branches.md](docs/branches.md); the 1.0 plans are in [docs/archive](docs/archive/rust-1.0/plan.md).
+  Code comments describe the code instead of the Python and Go originals. New Rust tests cover the read tools and the bridge's
   handling of WhatsApp events, and CI runs on every kind of branch.
 
 ## 1.1.0
@@ -503,7 +510,7 @@ The MCP server is now a Rust program, `whatsapp-mcp serve`, instead of the Pytho
 ### What you need to do
 
 Build the server with `cargo build --release`, and point your MCP client at it:
-   see [Upgrading from the Python MCP server](README.md#upgrading-from-the-python-mcp-server).
+   see [Upgrading from the Python MCP server](docs/upgrading-to-1.0.md#upgrading-from-the-python-mcp-server).
    Your configuration file, environment variables, `messages.db` and the bridge's
    link with your phone stay as they are. Python and uv are no longer needed;
    building needs Rust (`rustup`) and a C compiler.
