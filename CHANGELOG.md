@@ -322,9 +322,8 @@ update to 1.2.0 follows once these binaries are published ([Releasing](docs/rele
   [#87](https://github.com/erwinvaneijk/whatsapp-mcp/issues/87)).
   The README's tool list, architecture, media and linking sections are rewritten
   for 1.x, and its history and branch workflow moved to [docs/history.md](docs/history.md)
-  and [docs/branches.md](docs/branches.md); the 1.0 plans are in [docs/archive]
-  (docs/archive/rust-1.0/plan.md). Code comments describe the code instead of the
-  Python and Go originals. New Rust tests cover the read tools and the bridge's
+  and [docs/branches.md](docs/branches.md); the 1.0 plans are in [docs/archive](docs/archive/rust-1.0/plan.md).
+  Code comments describe the code instead of the Python and Go originals. New Rust tests cover the read tools and the bridge's
   handling of WhatsApp events, and CI runs on every kind of branch.
 
 ## 1.1.0
