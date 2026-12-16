@@ -71,6 +71,11 @@ alert_to_self: no
 # WHATSAPP_PAIR_PHONE
 pair_phone:
 
+# Name shown for this linked device in WhatsApp > Linked devices (only applied
+# when linking a new device; leave empty for the default "Rust").
+# WHATSAPP_DEVICE_NAME
+device_name:
+
 # Where the whatsapp-mcp programs (serve and bridge) write their log lines:
 # stderr, stdout (not for serve), syslog (not on Windows), or a file path,
 # absolute or starting with ~/.

@@ -254,6 +254,7 @@ precedence over the same setting in the file.
 | `log_content` | `WHATSAPP_LOG_CONTENT` | bridge | Write message content to the logs. See [Logs](#logs). |
 | `alert_to_self` | `WHATSAPP_ALERT_TO_SELF` | bridge | Also send each security alert to your own number on WhatsApp; off by default. See [Alerts on injection attempts](#alerts-on-injection-attempts). |
 | `pair_phone` | `WHATSAPP_PAIR_PHONE` | bridge | Link with a pairing code instead of a QR code. |
+| `device_name` | `WHATSAPP_DEVICE_NAME` | bridge | Name shown for this linked device in WhatsApp > Linked devices (only applied on initial pairing; defaults to `Rust`). |
 | `log_output` | `WHATSAPP_LOG_OUTPUT` | `whatsapp-mcp` | Where log lines go: `stderr` (default), `stdout` (not for `serve`), `syslog`, or a file. See [Logs](#logs). |
 | `log_format` | `WHATSAPP_LOG_FORMAT` | `whatsapp-mcp` | `text` (default) or `json`. |
 | `log_level` | `WHATSAPP_LOG_LEVEL` | `whatsapp-mcp` | `error`, `warn`, `info` (default) or `debug`. |

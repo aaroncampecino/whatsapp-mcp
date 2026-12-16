@@ -231,6 +231,7 @@ fn settings_match_the_documented_names() {
             ("log_content", "WHATSAPP_LOG_CONTENT"),
             ("alert_to_self", "WHATSAPP_ALERT_TO_SELF"),
             ("pair_phone", "WHATSAPP_PAIR_PHONE"),
+            ("device_name", "WHATSAPP_DEVICE_NAME"),
             ("log_output", "WHATSAPP_LOG_OUTPUT"),
             ("log_format", "WHATSAPP_LOG_FORMAT"),
             ("log_level", "WHATSAPP_LOG_LEVEL"),
@@ -315,6 +316,7 @@ fn startup_lines_show_settings_but_no_secrets() {
             "  log_content: on (from the configuration file)".to_string(),
             "  alert_to_self: off (default)".to_string(),
             "  pair_phone: set (from WHATSAPP_PAIR_PHONE)".to_string(),
+            "  device_name: not set (default)".to_string(),
             "  log_output: stderr (default)".to_string(),
             "  log_format: text (default)".to_string(),
             "  log_level: info (default)".to_string(),
@@ -555,4 +557,26 @@ fn bridge_address_forms() {
     let config =
         Config::load_from(env(&[("WHATSAPP_BRIDGE_ADDRESS", "[::1]:9000")]), None).unwrap();
     assert_eq!(config.bridge_url().unwrap(), "http://[::1]:9000/api");
+}
+
+#[test]
+fn device_name_setting() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = write_config(dir.path(), "device_name: My Workstation\n", 0o600);
+    let from_file =
+        Config::load_from(env(&[(CONFIG_PATH_ENV, path.to_str().unwrap())]), None).unwrap();
+    assert_eq!(from_file.device_name(), Some("My Workstation"));
+
+    let from_env = Config::load_from(
+        env(&[
+            (CONFIG_PATH_ENV, path.to_str().unwrap()),
+            ("WHATSAPP_DEVICE_NAME", "  Office Laptop  "),
+        ]),
+        None,
+    )
+    .unwrap();
+    assert_eq!(from_env.device_name(), Some("Office Laptop"));
+
+    let blank = Config::load_from(env(&[("WHATSAPP_DEVICE_NAME", "   ")]), None).unwrap();
+    assert_eq!(blank.device_name(), None);
 }
