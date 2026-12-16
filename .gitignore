@@ -11,7 +11,7 @@ whatsapp-bridge/store/
 *.orig
 
 # Rust build output
-/target/
+/target*/
 
 # Python leftovers (the parity harness runs Python; the old server left these)
 __pycache__/

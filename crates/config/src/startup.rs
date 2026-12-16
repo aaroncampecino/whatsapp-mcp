@@ -78,6 +78,10 @@ impl Config {
                 Err(_) => "invalid".into(),
             },
             Setting::PairPhone => if value.is_some() { "set" } else { "not set" }.into(),
+            Setting::DeviceName => match self.device_name() {
+                Some(name) => clean(name),
+                None => "not set".into(),
+            },
             Setting::FullControl => if self.full_control() {
                 "on (the send tools are offered and the bridge sends)"
             } else {

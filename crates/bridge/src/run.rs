@@ -24,6 +24,7 @@ use whatsapp_mcp_store::{
 };
 use whatsapp_rust::pair_code::PairCodeOptions;
 use whatsapp_rust::prelude::*;
+use whatsapp_rust::wacore::store::DevicePropsOverride;
 use whatsapp_rust::wacore::types::events::{EventHandler, LazyHistorySync};
 
 use crate::api::Api;
@@ -55,6 +56,7 @@ struct Settings {
     log_content: bool,
     alert_to_self: bool,
     pair_phone: Option<String>,
+    device_name: Option<String>,
     media_dir: Option<String>,
     /// Where the local API listens (`bridge_address`).
     address: SocketAddr,
@@ -75,6 +77,7 @@ impl Settings {
             log_content: config.log_content(),
             alert_to_self: config.alert_to_self(),
             pair_phone,
+            device_name: config.device_name().map(str::to_string),
             media_dir: config.media_dir().map(str::to_string),
             address: config.bridge_address().map_err(|e| e.to_string())?,
         })
@@ -191,6 +194,9 @@ pub async fn run(config: &Config, options: Options) -> Result<(), String> {
             events,
             waiting: Arc::clone(&waiting),
         });
+    if let Some(name) = settings.device_name.clone() {
+        builder = builder.with_device_props(DevicePropsOverride::new().with_os(name));
+    }
     let pairing = settings.pair_phone.is_some();
     if let Some(phone) = settings.pair_phone.clone() {
         builder = builder.with_pair_code(PairCodeOptions {
@@ -309,6 +315,7 @@ pub fn startup_lines(config: &Config, store: &Path, source: &str) -> Vec<String>
         Setting::LogContent,
         Setting::AlertToSelf,
         Setting::PairPhone,
+        Setting::DeviceName,
         Setting::LogOutput,
         Setting::LogFormat,
         Setting::LogLevel,
@@ -1009,7 +1016,7 @@ mod tests {
             format!("whatsapp-mcp {} bridge", env!("CARGO_PKG_VERSION"))
         );
         assert_eq!(
-            &lines[1..13],
+            &lines[1..14],
             [
                 "Configuration file: none",
                 "  bridge_token: set (from WHATSAPP_BRIDGE_TOKEN)",
@@ -1020,6 +1027,7 @@ mod tests {
                 "  log_content: off (default)",
                 "  alert_to_self: off (default)",
                 "  pair_phone: set (from WHATSAPP_PAIR_PHONE)",
+                "  device_name: not set (default)",
                 "  log_output: stderr (default)",
                 "  log_format: text (default)",
                 "  log_level: info (default)",

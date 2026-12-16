@@ -55,13 +55,14 @@ pub enum Setting {
     LogContent,
     AlertToSelf,
     PairPhone,
+    DeviceName,
     LogOutput,
     LogFormat,
     LogLevel,
 }
 
 impl Setting {
-    pub const ALL: [Setting; 13] = [
+    pub const ALL: [Setting; 14] = [
         Setting::BridgeToken,
         Setting::BridgeAddress,
         Setting::StoreDir,
@@ -72,6 +73,7 @@ impl Setting {
         Setting::LogContent,
         Setting::AlertToSelf,
         Setting::PairPhone,
+        Setting::DeviceName,
         Setting::LogOutput,
         Setting::LogFormat,
         Setting::LogLevel,
@@ -90,6 +92,7 @@ impl Setting {
             Setting::LogContent => "log_content",
             Setting::AlertToSelf => "alert_to_self",
             Setting::PairPhone => "pair_phone",
+            Setting::DeviceName => "device_name",
             Setting::LogOutput => "log_output",
             Setting::LogFormat => "log_format",
             Setting::LogLevel => "log_level",
@@ -109,6 +112,7 @@ impl Setting {
             Setting::LogContent => "WHATSAPP_LOG_CONTENT",
             Setting::AlertToSelf => "WHATSAPP_ALERT_TO_SELF",
             Setting::PairPhone => "WHATSAPP_PAIR_PHONE",
+            Setting::DeviceName => "WHATSAPP_DEVICE_NAME",
             Setting::LogOutput => "WHATSAPP_LOG_OUTPUT",
             Setting::LogFormat => "WHATSAPP_LOG_FORMAT",
             Setting::LogLevel => "WHATSAPP_LOG_LEVEL",
@@ -382,6 +386,14 @@ impl Config {
     /// The phone number to link the bridge with a pairing code.
     pub fn pair_phone(&self) -> Option<&str> {
         self.get(Setting::PairPhone)
+    }
+
+    /// The name shown for this linked device in WhatsApp's Linked devices list
+    /// (applied on initial pairing).
+    pub fn device_name(&self) -> Option<&str> {
+        self.get(Setting::DeviceName)
+            .map(str::trim)
+            .filter(|v| !v.is_empty())
     }
 }
 
